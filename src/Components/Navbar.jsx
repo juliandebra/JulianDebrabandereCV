@@ -4,6 +4,7 @@ import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 import Switch from '@mui/material/Switch';
 import { styled } from '@mui/material/styles';
 import FormControlLabel from '@mui/material/FormControlLabel';
+import { trackEvent } from '../utils/analytics';
 const width = window.innerWidth
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
     width: width > 414 ? 62 : 45,
@@ -66,10 +67,10 @@ const Navbar = ({redirectAbout, redirectProjects, theme, setTheme}) => {
             <h1 class={theme ? "Link": "Link-light"} onClick={redirectProjects} >PROJECTS</h1>
         </div>
         <div className='Links'>
-            <a  href="https://github.com/juliandebra" target="_blank" className="Link-Button">
+            <a  href="https://github.com/juliandebra" target="_blank" className="Link-Button" onClick={() => trackEvent('click', 'github_main_link')}>
                 <FontAwesomeIcon icon={faGithub} className={theme ? "github" : "github-light"} />
             </a>
-            <a href="https://www.linkedin.com/in/juliandebra/" target="_blank" className="Link-Button">
+            <a href="https://www.linkedin.com/in/juliandebra/" target="_blank" className="Link-Button" onClick={() => trackEvent('click', 'linkedin_main_link')}>
                 <FontAwesomeIcon icon={faLinkedin} className={theme ? "linkedin" : "linkedin-light"}/>
             </a>
         </div>

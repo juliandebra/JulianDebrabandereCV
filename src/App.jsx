@@ -5,6 +5,7 @@ import About from './Components/About'
 import Tech from './Components/Tech'
 import Projects from './Components/Projects'
 import { trackEvent } from './utils/analytics'
+
 function App() {
   const projectsRef = useRef(null)
   const aboutRef = useRef(null)

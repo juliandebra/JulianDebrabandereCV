@@ -51,7 +51,8 @@ body {
 }
 .Tech,
 .Libraries {
-  width: 800px;
+  width: 100%;
+  max-width: 900px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -622,4 +623,26 @@ body {
   to {
     transform: translateY(30px) rotate(-23deg);
   }
+}
+
+/* Custom Tooltip */
+.custom-tooltip {
+  position: fixed;
+  background-color: #000 !important;
+  color: #fff !important;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffffff !important;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 99999 !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  visibility: visible !important;
+  display: block !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }
