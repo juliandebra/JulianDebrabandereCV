@@ -4,6 +4,27 @@ const ANALYTICS_ENDPOINT =
 /**
  * Detecta metadatos básicos del cliente
  */
+let cachedCountryCode = 'AR' // Default fallback
+
+// Fetch country code once on load
+const fetchCountryCode = async () => {
+  try {
+    const response = await fetch('https://ipapi.co/country/')
+    if (response.ok) {
+      const country = await response.text()
+      cachedCountryCode = country.trim()
+    }
+  } catch (error) {
+    console.warn('Could not fetch country code, using fallback.')
+  }
+}
+
+// Start fetching immediately
+fetchCountryCode()
+
+/**
+ * Detecta metadatos básicos del cliente
+ */
 const getClientMetadata = () => {
   const ua = navigator.userAgent.toLowerCase()
 
@@ -23,8 +44,7 @@ const getClientMetadata = () => {
           ? 'linux'
           : 'other',
     device_type: window.innerWidth < 768 ? 'mobile' : 'desktop',
-    // Por ahora lo enviamos fijo o podrías usar una API externa de IP
-    country_code: 'AR',
+    country_code: cachedCountryCode,
   }
 }
 
